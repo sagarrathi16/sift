@@ -622,7 +622,14 @@ export function readCachedTestStatusRun(
 export function tryReadCachedTestStatusRun(
   statePath = getDefaultTestStatusStatePath()
 ): CachedTestStatusRun | null {
-  return readCachedTestStatusRun(statePath);
+  try {
+    return readCachedTestStatusRun(statePath);
+  } catch (err: unknown) {
+    if (err instanceof MissingCachedTestStatusRunError) {
+      return null;
+    }
+    throw err;
+  }
 }
 
 export function writeCachedTestStatusRun(
